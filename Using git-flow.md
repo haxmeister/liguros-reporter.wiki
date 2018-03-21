@@ -1,5 +1,5 @@
 Git-flow is a development model described by
-[I'm an inline-style link with title](http://nvie.com/posts/a-successful-git-branching-model/ "A successful git branching model").
+[A successful git branching model](http://nvie.com/posts/a-successful-git-branching-model/ "A successful git branching model").
 
 It uses development branch as the main branch where all the development takes place,
 and master branch where all the stable code is pushed to. Code in master should
