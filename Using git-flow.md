@@ -174,10 +174,20 @@ Deleted branch hotfix-1.0.1 (was abbe5d6).
 ```
 the same with help of *dev-vcs/git-flow*:
 ```
-
+$ git flow hotfix finish 1.0.1
+(Summary of git changes)
+Summary of actions:
+- Hotfix branch 'hotfix/1.0.1' has been merged into 'master'
+- The hotfix was tagged 'v1.0.1'
+- Hotfix tag 'v1.0.1' has been back-merged into 'develop'
+- Hotfix branch 'hotfix/1.0.1' has been locally deleted
+- You are now on branch 'develop'
 ```
 
+And that is about it. Enjoy whatever method you like.
+
 ## Note on git-flow init
+Before using the git-flow helper for the first time in your repository you have to initialize the settings.
 ```
 git flow init
 Which branch should be used for bringing forth production releases?
