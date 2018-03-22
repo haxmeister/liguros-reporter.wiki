@@ -125,16 +125,56 @@ Now you need to fix a bug that is already in production.
 
 #### Creating a hotfix branch
 ```
+$ git checkout -b hotfix-1.0.1 master
+Switched to a new branch "hotfix-1.0.1"
+$ ./bump-version.sh 1.0.1
+Files modified successfully, version bumped to 1.0.1.
+$ git commit -a -m "Bumped version number to 1.0.1"
+[hotfix-1.0.1 41e61bb] Bumped version number to 1.0.1
+1 files changed, 1 insertions(+), 1 deletions(-)
 ```
 the same with help of *dev-vcs/git-flow*:
 ```
+$ git flow hotfix start 1.0.1
+Switched to a new branch 'hotfix/1.0.1'
+
+Summary of actions:
+- A new branch 'hotfix/1.0.1' was created, based on 'master'
+- You are now on branch 'hotfix/1.0.1'
+
+Follow-up actions:
+- Start committing your hot fixes
+- Bump the version number now!
+- When done, run:
+
+     git flow hotfix finish '1.0.1'
+$ ./bump-version.sh 1.0.1
+(Fix code here)
+$ git commit -m "Fixed severe production problem"
+[hotfix-1.0.1 abbe5d6] Fixed severe production problem
+5 files changed, 32 insertions(+), 17 deletions(-)
 ```
 
 #### Merging a finished hotfix on master/develop
 ```
+$ git checkout master
+Switched to branch 'master'
+$ git merge --no-ff hotfix-1.0.1
+Merge made by recursive.
+(Summary of changes)
+$ git tag -a 1.0.1
+(Merge to develop)
+$ git checkout develop
+Switched to branch 'develop'
+$ git merge --no-ff hotfix-1.0.1
+Merge made by recursive.
+(Summary of changes)
+$ git branch -d hotfix-1.0.1
+Deleted branch hotfix-1.0.1 (was abbe5d6).
 ```
 the same with help of *dev-vcs/git-flow*:
 ```
+
 ```
 
 ## Note on git-flow init
