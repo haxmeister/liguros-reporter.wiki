@@ -21,6 +21,41 @@ Further git-flow uses these supporting branches:
 The feature branch is used, to work on new features or improve existing features.
 After the feature is ready and finished it will be merged back into the develop branch.
 
+### Example feature branch usage
+So let's say you want to work on a new feature. This is how you would proceed using plain git commands and git-flow helper.
+
+#### Creating a feature branch
+When starting work on a new feature, branch off from the develop branch.
+
+```
+$ git checkout -b feature/new-feature develop
+Switched to a new branch "feature/new-feature"
+```
+the same with help of *dev-vcs/git-flow*:
+```
+$ git flow feature start new-feature
+```
+
+#### Merging a finished feature on develop
+If the feature is finished and thoroughly tested, it can be merged into develop branch and incorporated into the next release.
+
+```
+$ git checkout develop
+Switched to branch 'develop'
+$ git merge --no-ff feature/new-feature
+Updating ea1b82a..05e9557
+(Summary of changes)
+$ git branch -d feature/new-feature
+Deleted branch new-feature (was 05e9557).
+$ git push origin develop
+```
+the same with help of *dev-vcs/git-flow*:
+```
+$ git flow feature finish new-feature
+```
+
+> The --no-ff flag causes the merge to always create a new commit object, even if the merge could be performed with a fast-forward. This avoids losing information about the historical existence of a feature branch and groups together all commits that together added the feature.
+
 ## Release Branch
 
 - Branched from: **develop**
@@ -30,6 +65,52 @@ Before releasing a new version a *release* branch is created. Here the version n
 
 When the release branch is merged into the master branch, the release branch gets tagged with the new version.
 
+### Example release branch usage
+So let's say you want to release a new version. This is how you would proceed using plain git commands and git-flow helper.
+
+#### Creating a release branch
+When starting work on a new release, branch off from the develop branch.
+
+```
+git checkout -b release/1.2 develop
+Switched to a new branch "release/1.2"
+$ ./bump-version.sh 1.2
+Files modified successfully, version bumped to 1.2.
+$ git commit -a -m "Bumped version number to 1.2"
+[release/1.2 74d9424] Bumped version number to 1.2
+1 files changed, 1 insertions(+), 1 deletions(-)
+```
+the same with help of *dev-vcs/git-flow*:
+```
+$ git flow release start 1.2
+$ ./bump-version.sh 1.2
+```
+
+#### Merging a finished feature on develop
+Now it is time to merge it back to master and create a version tag.
+```
+$ git checkout master
+Switched to branch 'master'
+$ git merge --no-ff release/1.2
+Merge made by recursive.
+(Summary of changes)
+$ git tag -a 1.2
+```
+To keep the changes made in release, we need to merge them back to develop.
+```
+$ git checkout develop
+Switched to branch 'develop'
+$ git merge --no-ff release/1.2
+Merge made by recursive.
+(Summary of changes)
+$ git branch -d release/1.2
+Deleted branch release/1.2 (was ff452fe).
+```
+the same with help of *dev-vcs/git-flow*:
+```
+$ git flow release finish 1.2
+```
+
 ## Hotfix branch
 
 - Branched from: **master**
@@ -38,3 +119,42 @@ When the release branch is merged into the master branch, the release branch get
 When we are developing on the develop branch and a serious bug is reported in the production release that needs immediate fixing, we will be creating a hotfix branch.
 On the hotfix branch we will fix the bug, bump the version, and merge the hot fix back in to the master branch. Again we will tag the master branch with the new version.
 Depending on whether or not the fix applies to the current development, we will merge the fix back into the develop branch.
+
+### Example hotfix branch usage
+Now you need to fix a bug that is already in production.
+
+#### Creating a hotfix branch
+```
+```
+the same with help of *dev-vcs/git-flow*:
+```
+```
+
+#### Merging a finished hotfix on master/develop
+```
+```
+the same with help of *dev-vcs/git-flow*:
+```
+```
+
+## Note on git-flow init
+```
+git flow init
+Which branch should be used for bringing forth production releases?
+   - develop
+   - master
+Branch name for production releases: [master]
+
+Which branch should be used for integration of the "next release"?
+   - develop
+Branch name for "next release" development: [develop]
+
+How to name your supporting branch prefixes?
+Feature branches? [feature/]
+Bugfix branches? [bugfix/]
+Release branches? [release/]
+Hotfix branches? [hotfix/]
+Support branches? [support/]
+Version tag prefix? [] v
+Hooks and filters directory? [~/funtoo-reporter.wiki/.git/hooks]
+```
