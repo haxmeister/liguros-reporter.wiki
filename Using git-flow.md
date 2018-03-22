@@ -34,6 +34,15 @@ Switched to a new branch "feature/new-feature"
 the same with help of *dev-vcs/git-flow*:
 ```
 $ git flow feature start new-feature
+Switched to a new branch 'feature/new-feature'
+
+Summary of actions:
+- A new branch 'feature/new-feature' was created, based on 'develop'
+- You are now on branch 'feature/new-feature'
+
+Now, start committing on your feature. When done, use:
+
+     git flow feature finish new-feature
 ```
 
 #### Merging a finished feature on develop
@@ -52,6 +61,14 @@ $ git push origin develop
 the same with help of *dev-vcs/git-flow*:
 ```
 $ git flow feature finish new-feature
+Switched to branch 'develop'
+Already up to date.
+Deleted branch feature/new-feature (was 8077dfe).
+
+Summary of actions:
+- The feature branch 'feature/new-feature' was merged into 'develop'
+- Feature branch 'feature/new-feature' has been locally deleted
+- You are now on branch 'develop'
 ```
 
 > The --no-ff flag causes the merge to always create a new commit object, even if the merge could be performed with a fast-forward. This avoids losing information about the historical existence of a feature branch and groups together all commits that together added the feature.
@@ -72,18 +89,31 @@ So let's say you want to release a new version. This is how you would proceed us
 When starting work on a new release, branch off from the develop branch.
 
 ```
-git checkout -b release/1.2 develop
-Switched to a new branch "release/1.2"
-$ ./bump-version.sh 1.2
-Files modified successfully, version bumped to 1.2.
-$ git commit -a -m "Bumped version number to 1.2"
-[release/1.2 74d9424] Bumped version number to 1.2
+git checkout -b release/1.0.0 develop
+Switched to a new branch "release/1.0.0"
+$ ./bump-version.sh 1.0.0
+Files modified successfully, version bumped to 1.0.0.
+$ git commit -a -m "Bumped version number to 1.0.0"
+[release/1.0.0 74d9424] Bumped version number to 1.0.0
 1 files changed, 1 insertions(+), 1 deletions(-)
 ```
 the same with help of *dev-vcs/git-flow*:
 ```
-$ git flow release start 1.2
-$ ./bump-version.sh 1.2
+$ git flow release start 1.0.0
+Switched to a new branch 'release/1.0.0'
+
+Summary of actions:
+- A new branch 'release/1.0.0' was created, based on 'develop'
+- You are now on branch 'release/1.0.0'
+
+Follow-up actions:
+- Bump the version number now!
+- Start committing last-minute fixes in preparing your release
+- When done, run:
+
+     git flow release finish '1.0.0'
+
+$ ./bump-version.sh 1.0.0
 ```
 
 #### Merging a finished feature on develop
@@ -91,24 +121,31 @@ Now it is time to merge it back to master and create a version tag.
 ```
 $ git checkout master
 Switched to branch 'master'
-$ git merge --no-ff release/1.2
+$ git merge --no-ff release/1.0.0
 Merge made by recursive.
 (Summary of changes)
-$ git tag -a 1.2
+$ git tag -a 1.0.0
 ```
 To keep the changes made in release, we need to merge them back to develop.
 ```
 $ git checkout develop
 Switched to branch 'develop'
-$ git merge --no-ff release/1.2
+$ git merge --no-ff release/1.0.0
 Merge made by recursive.
 (Summary of changes)
-$ git branch -d release/1.2
-Deleted branch release/1.2 (was ff452fe).
+$ git branch -d release/1.0.0
+Deleted branch release/1.0.0 (was ff452fe).
 ```
 the same with help of *dev-vcs/git-flow*:
 ```
-$ git flow release finish 1.2
+$ git flow release finish 1.0.0
+(Summary of git changes)
+Summary of actions:
+- Release branch 'release/1.0.0' has been merged into 'master'
+- The release was tagged 'v1.0.0'
+- Release tag 'v1.0.0' has been back-merged into 'develop'
+- Release branch 'release/1.0.0' has been locally deleted
+- You are now on branch 'develop'
 ```
 
 ## Hotfix branch
