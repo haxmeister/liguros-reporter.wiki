@@ -91,7 +91,7 @@ When starting work on a new release, branch off from the develop branch.
 ```
 git checkout -b release/1.0.0 develop
 Switched to a new branch "release/1.0.0"
-$ ./bump-version.sh 1.0.0
+$ ./bump_version.sh major|minor
 Files modified successfully, version bumped to 1.0.0.
 $ git commit -a -m "Bumped version number to 1.0.0"
 [release/1.0.0 74d9424] Bumped version number to 1.0.0
@@ -113,10 +113,10 @@ Follow-up actions:
 
      git flow release finish '1.0.0'
 
-$ ./bump-version.sh 1.0.0
+$ ./bump_version.sh major|minor
 ```
 
-#### Merging a finished feature on develop
+#### Merging a finished release on develop
 Now it is time to merge it back to master and create a version tag.
 ```
 $ git checkout master
@@ -164,7 +164,7 @@ Now you need to fix a bug that is already in production.
 ```
 $ git checkout -b hotfix-1.0.1 master
 Switched to a new branch "hotfix-1.0.1"
-$ ./bump-version.sh 1.0.1
+$ ./bump_version.sh patch
 Files modified successfully, version bumped to 1.0.1.
 $ git commit -a -m "Bumped version number to 1.0.1"
 [hotfix-1.0.1 41e61bb] Bumped version number to 1.0.1
@@ -185,7 +185,7 @@ Follow-up actions:
 - When done, run:
 
      git flow hotfix finish '1.0.1'
-$ ./bump-version.sh 1.0.1
+$ ./bump_version.sh patch
 (Fix code here)
 $ git commit -m "Fixed severe production problem"
 [hotfix-1.0.1 abbe5d6] Fixed severe production problem
